@@ -24,6 +24,30 @@
           "value": "精确最大乘积衡量两族在满足逐对交集重数要求时能够同时达到怎样的规模。"
         }
       },
+      "review": {
+        "boundary_cases": "The one label case and the threshold equal to the member size are included. The two families may coincide, and an empty side has product zero.",
+        "correspondence": {
+          "conclusion": "An answer supplies the parameterized value or a rule to evaluate it. The Lean obligations check an attaining feasible pair and the upper bound for every feasible pair at each admissible triple.",
+          "correspondence": "Relabel the paper’s ground set in order using the finite type. Multiset cardinality and intersection implement total and minimum counts, while finite set cardinalities count the members in the product.",
+          "definitions": "Section One, page three defines the multiplicity of a label, total multiset cardinality, intersection by the smaller multiplicity and cross intersection for every pair of members across the families.",
+          "hypotheses": "The ground size is positive, and the positive threshold does not exceed the common member size. Each family is a finite set of multisets over the same ground.",
+          "reviewer": "site-review-2r1Ank0zQifybHZMSfuyU5vAZ8dWkNHEguGLMhKhPLI",
+          "scope": "This covers the separately worded first question for all admissible parameters. The companion question about a specific upper bound and the two label specialization have distinct scopes.",
+          "source_statement": "Section Five, page ten, first question of Problem Five dot Four in the first version of Wang and Hou’s preprint asks for the exact product maximum."
+        },
+        "dependencies": "The source definitions are on page three and the product question is on page ten in the fixed preprint. The Lean target uses only Mathlib and the local feasibility predicate.",
+        "domains": "The three parameters and the product are natural numbers, and the families are finite sets of multisets over the common finite label type. Label names have no effect on the constraints or the product.",
+        "evidence": {
+          "audit_sha256": "a6de53172788b4a6c1d7d3b0d7477cdc466e4dc9b88ddfc5f5f6099e02ea8e45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3b7e466eae0502f76e07e0e6cf25b593e55c49ade2b377cbbbe2afd84ed561b"
+        },
+        "nonvacuity": "At each admissible triple a label exists. A multiset formed by repeating it to the required cardinality gives a feasible pair of identical singleton families with positive product.",
+        "preparer": "site-publication-5a04a7478c5491aef700f6241719b1a2d2a5d7af",
+        "reviewer": "site-review-2r1Ank0zQifybHZMSfuyU5vAZ8dWkNHEguGLMhKhPLI",
+        "source_sha256": "be8f45a14c5397641b0ffb83631adefeaf4415ed8c94f3b8702124d879bbb9a8",
+        "target_digest": "9d2b5751a908538f48865637ac596b0e920585789a74bef6c85491fd523a74b1"
+      },
       "source": {
         "authors": [
           "Hongkui Wang",
@@ -35,7 +59,7 @@
         "revision": "5a04a7478c5491aef700f6241719b1a2d2a5d7af",
         "sha256": "be8f45a14c5397641b0ffb83631adefeaf4415ed8c94f3b8702124d879bbb9a8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d2b5751a908538f48865637ac596b0e920585789a74bef6c85491fd523a74b1"
     }
   }
