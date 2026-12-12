@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A ground with one label and thresholds equal to the member size are included. A ground of size zero and thresholds of zero fall outside the domain.",
+      "clause": "parameter-domain",
+      "conclusion": "Every admissible parameter triple receives the two extremum obligations with no additional lower bound relating the ground size to the other parameters.",
+      "definitions": "The paper labels its ground set from one through the given ground size. The Lean finite type labels it from zero through one less than that size.",
+      "dependencies": "Natural numbers express the paper’s positive integer parameters once the three inequalities are imposed. Relabeling preserves all multiplicities.",
+      "hypotheses": "The ground size and the threshold are positive, and the threshold is at most the member size. The latter two conditions also make the member size positive.",
+      "nonvacuity": "Every admissible ground has a label. Repeating it to the prescribed member size gives a common singleton pair meeting the threshold.",
+      "quantifiers": "The target ranges over all three natural number parameters after selecting a candidate function.",
+      "scope_and_credit": "The unqualified ground size is from the first question on page ten of Wang and Hou’s preprint. The earlier sum theorems impose their own bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A member may repeat labels. A family with no members satisfies its uniformity condition vacuously.",
+      "clause": "uniform-families",
+      "conclusion": "These two conjuncts encode two families of the same uniformity, as required by the paper’s notation for all multisets of that size.",
+      "definitions": "A finite set counts each multiset once. The multiset cardinality counts occurrences with multiplicity inside a single member.",
+      "dependencies": "The representation uses Mathlib finite sets and multisets, with the card operation at the appropriate type in each place.",
+      "hypotheses": "Members range over the common finite label type and have total multiplicity equal to the member size on both sides.",
+      "nonvacuity": "The label type is inhabited at a positive ground size, so the family of one repeated-label multiset can meet both uniformity checks.",
+      "quantifiers": "Each family is checked separately, and every member of each family is required to have the same specified total multiplicity.",
+      "scope_and_credit": "The cardinality and multiplicity conventions are from the definitions in Section One of Wang and Hou’s first preprint version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test ranges across the two families. It allows equal families, and an empty side makes the test vacuous.",
+      "clause": "cross-intersection",
+      "conclusion": "Each tested pair must have intersection cardinality at least the threshold, with equality allowed by the weak inequality.",
+      "definitions": "Multiset intersection takes the smaller multiplicity at each label. Its cardinality adds those smaller multiplicities.",
+      "dependencies": "Mathlib multiset intersection and cardinality express the paper’s minimum-count definition under the change of labels.",
+      "hypotheses": "The test applies after the family types and equal uniformity are fixed, and its only threshold condition is the specified lower bound.",
+      "nonvacuity": "A common singleton family passes the test because its member intersects itself with the full member size.",
+      "quantifiers": "The nested universal quantifiers test each first-family member against every second-family member.",
+      "scope_and_credit": "The definition comes from page three of Wang and Hou’s preprint and is used in both questions of Problem Five dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing empty sides preserves the maximum because a positive product is available at each admissible triple.",
+      "clause": "equal-and-empty-families",
+      "conclusion": "An empty side contributes a zero product, while equal sides contribute the square of their family cardinality when feasible.",
+      "definitions": "The empty family is an empty finite set and has cardinality zero. Equal families represent the same set of multiset members.",
+      "dependencies": "The inference uses finite set cardinality, natural number multiplication and the paper’s all-pairs definition of cross intersection.",
+      "hypotheses": "The uniformity and cross conditions are universal over members. The empty family makes conditions involving its members vacuous.",
+      "nonvacuity": "The pair formed from two copies of a common singleton has product one and satisfies uniformity and cross intersection.",
+      "quantifiers": "The type of family pairs places no distinctness condition on the two choices, and the upper-bound branch quantifies over all feasible choices.",
+      "scope_and_credit": "The paper’s abstract explicitly discusses equal families, and the definition on page three permits the empty-family convention in the frozen text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same obligation includes small ground sizes and thresholds equal to the member size. No candidate formula is imposed by the first question.",
+      "clause": "parameterized-value",
+      "conclusion": "The existential quantifier records the candidate function and Lean checks optimality of its values. The accompanying answer supplies an explicit value or evaluation rule.",
+      "definitions": "The output is the greatest attained product of the numbers of members in the two families. The frozen statement asks for a rule that evaluates this output.",
+      "dependencies": "The input and output types are natural numbers. The Lean proposition verifies extremality of a witness and leaves the evaluation rule to the mathematical answer.",
+      "hypotheses": "The witness function is tested on all admissible triples. Its values outside the admissible parameter domain are unrestricted.",
+      "nonvacuity": "A feasible pair with positive product exists at each admissible triple. The problem asks to evaluate the optimum of the feasible products.",
+      "quantifiers": "A single natural-number-valued function has the three parameters as inputs, and its value is evaluated against both obligations at each admissible triple.",
+      "scope_and_credit": "The exact evaluation request is the first question on page ten. The conjectured binomial-square bound belongs to Wang and Hou’s independently phrased second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witnesses may coincide. When the optimum is positive, an empty family cannot be part of an attaining pair.",
+      "clause": "attainment",
+      "conclusion": "The equality shows that the proposed value occurs for at least one feasible pair at the given parameters.",
+      "definitions": "The witness product multiplies the two finite set cardinalities. The equality compares that natural number with the proposed function value.",
+      "dependencies": "The attainment assertion uses the local feasibility definition and the cardinalities of the two finite sets.",
+      "hypotheses": "Both witness families must have the specified uniform member size and meet the cross-intersection requirement.",
+      "nonvacuity": "The permitted parameter range admits a common singleton pair, so the space over which attainment is requested contains a positive example.",
+      "quantifiers": "For each admissible triple the target asks for two witnesses of the family type, with the witnesses allowed to vary with the parameters.",
+      "scope_and_credit": "Attainment expresses part of the exact maximum requested by Wang and Hou. The original first question does not ask for a classification of maximizing pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal test includes empty families and permits equal families. The inequality is weak and includes the attaining case.",
+      "clause": "universal-upper-bound",
+      "conclusion": "Every feasible product is at most the same candidate value used in the attainment branch. This is the upper-bound direction of maximum.",
+      "definitions": "The bounded quantity is the product of the sizes of the two families, with size here counting distinct member multisets.",
+      "dependencies": "The upper-bound branch uses natural number order and multiplication. Its connection with the source relies on the two family cardinality definitions.",
+      "hypotheses": "Feasibility supplies equal uniformity and the minimum total intersection multiplicity for all pairs across the two families.",
+      "nonvacuity": "At least the common singleton pair meets feasibility. The bound must therefore cover a positive product as well as any zero products.",
+      "quantifiers": "For each admissible triple the target universally quantifies both families and tests the inequality whenever the pair is feasible.",
+      "scope_and_credit": "The bound here is the value proposed in an answer to the first question. The explicitly proposed bound in the second question has its own target and refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3b7e466eae0502f76e07e0e6cf25b593e55c49ade2b377cbbbe2afd84ed561b",
+  "repository": "lean4human/L4H-20261212-012334-68DF-MaximumProductOfCrossIntersectingMultisetFamilies",
+  "reviewer_operation": "site-review-2r1Ank0zQifybHZMSfuyU5vAZ8dWkNHEguGLMhKhPLI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete first question in the first version of Wang and Hou’s preprint, using the abstract and page three for the ground, multiplicities and cross condition. The frozen question asks for an explicit value or evaluation rule, and the Lean target checks that the candidate value is attained and bounds all feasible products at each admissible parameter triple. A proof of existence alone leaves the requested evaluation to be supplied. The subsequent sentence tests a specific proposed upper bound and is a separate question.",
+  "source_digest": "be8f45a14c5397641b0ffb83631adefeaf4415ed8c94f3b8702124d879bbb9a8",
+  "target_id": "proposition"
+}
