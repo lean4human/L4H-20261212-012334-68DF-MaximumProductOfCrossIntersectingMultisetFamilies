@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012334-68DF-MaximumProductOfCrossIntersectingMultisetFamilies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every admissible triple $(n,k,t)$, determine the exact maximum of $|\\mathcal F|\\,|\\mathcal G|$ over all cross $t$-intersecting pairs of families of $k$-multisets on $[n]$. Give an explicit value or an evaluation rule in terms of the parameters, with a proof that some feasible pair attains it and that it bounds the product for every feasible pair.",
+          "title": "Maximum product for cross-intersecting multiset families",
+          "value": "The exact product quantifies how large two multiset families can be when each member of either family shares a prescribed total intersection multiplicity with every member of the other."
+        },
+        "zh": {
+          "statement": "对每组满足条件的参数 $(n,k,t)$，求 $[n]$ 上所有交叉 $t$ 相交的 $k$ 元多重集族对 $(\\mathcal F,\\mathcal G)$ 的基数乘积 $|\\mathcal F|\\,|\\mathcal G|$ 的精确最大值。给出用这些参数表示的具体值或求值规则，并证明有可行族对达到该值，且任意可行族对的基数乘积都不超过该值。",
+          "title": "交叉相交多重集族的最大基数乘积",
+          "value": "精确最大乘积衡量两族在满足逐对交集重数要求时能够同时达到怎样的规模。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hongkui Wang",
+          "Xinmin Hou"
+        ],
+        "locator": "Section Five, page ten, first question of Problem Five dot Four.",
+        "path": "README.md",
+        "prior_credit": "Hongkui Wang and Xinmin Hou posed the exact maximum question. Trureturing records the sharp result on two labels and derives the maximum for sufficiently many labels by transferring ordinary-set product theorems of Matsumoto and Tokushige, Tanaka and Tokushige, and Zhang and Wu.",
+        "revision": "5a04a7478c5491aef700f6241719b1a2d2a5d7af",
+        "sha256": "be8f45a14c5397641b0ffb83631adefeaf4415ed8c94f3b8702124d879bbb9a8"
+      },
+      "state": "preparing",
+      "target_digest": "9d2b5751a908538f48865637ac596b0e920585789a74bef6c85491fd523a74b1"
+    }
+  }
 }
