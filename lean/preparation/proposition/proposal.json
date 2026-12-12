@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,k,t$ be integers with $n\\ge 1$ and $1\\le t\\le k$, and write $[n]=\\{1,\\ldots,n\\}$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ n k t : ℕ, 1 ≤ n → 1 ≤ t → t ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $k$-multiset $A$ on $[n]$ has nonnegative integer multiplicities $m_i(A)$ with $\\sum_{i=1}^{n}m_i(A)=k$. Each family is a set of such multisets.",
+      "id": "uniform-families",
+      "lean_fragment": "let feasible (A B : Finset (Multiset (Fin n))) : Prop :=\n        (∀ M ∈ A, M.card = k) ∧\n        (∀ M ∈ B, M.card = k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair $(\\mathcal F,\\mathcal G)$ is cross $t$-intersecting if $\\sum_{i=1}^{n}\\min\\{m_i(A),m_i(B)\\}\\ge t$ for every $A\\in\\mathcal F$ and every $B\\in\\mathcal G$.",
+      "id": "cross-intersection",
+      "lean_fragment": "(∀ M ∈ A, ∀ N ∈ B, t ≤ (M ∩ N).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two families may coincide. An empty family gives product zero.",
+      "id": "equal-and-empty-families",
+      "lean_fragment": "let feasible (A B : Finset (Multiset (Fin n))) : Prop :=\n        (∀ M ∈ A, M.card = k) ∧\n        (∀ M ∈ B, M.card = k) ∧\n        (∀ M ∈ A, ∀ N ∈ B, t ≤ (M ∩ N).card)\n      (∃ A B : Finset (Multiset (Fin n)),\n        feasible A B ∧ A.card * B.card = maximumProduct n k t) ∧\n      (∀ A B : Finset (Multiset (Fin n)),\n        feasible A B → A.card * B.card ≤ maximumProduct n k t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every admissible triple $(n,k,t)$, determine the exact maximum of $|\\mathcal F|\\,|\\mathcal G|$ over all cross $t$-intersecting pairs of families of $k$-multisets on $[n]$. Give an explicit value or an evaluation rule in terms of the parameters",
+      "id": "parameterized-value",
+      "lean_fragment": "∃ maximumProduct : ℕ → ℕ → ℕ → ℕ,\n    ∀ n k t : ℕ, 1 ≤ n → 1 ≤ t → t ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with a proof that some feasible pair attains it",
+      "id": "attainment",
+      "lean_fragment": "(∃ A B : Finset (Multiset (Fin n)),\n        feasible A B ∧ A.card * B.card = maximumProduct n k t) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "it bounds the product for every feasible pair.",
+      "id": "universal-upper-bound",
+      "lean_fragment": "(∀ A B : Finset (Multiset (Fin n)),\n        feasible A B → A.card * B.card ≤ maximumProduct n k t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a04a7478c5491aef700f6241719b1a2d2a5d7af",
+  "reading": {
+    "en": {
+      "contribution": "An answer gives a value or evaluation rule from the number of labels, the total multiplicity of each member and the required intersection size. The formal statement checks that the proposed value is achieved and bounds all feasible products.",
+      "credit": "Hongkui Wang and Xinmin Hou posed the question in their November 2024 preprint. The Trureturing archive records the sharp two label result and a large ground range obtained by transferring ordinary set product results.",
+      "motivation": "The product measures how large two multiset families can be simultaneously when every member of one shares enough total multiplicity with every member of the other.",
+      "statement": "For every admissible triple $(n,k,t)$, determine the exact maximum of $|\\mathcal F|\\,|\\mathcal G|$ over all cross $t$-intersecting pairs of families of $k$-multisets on $[n]$. Give an explicit value or an evaluation rule in terms of the parameters, with a proof that some feasible pair attains it and that it bounds the product for every feasible pair.",
+      "title": "Maximum product for cross-intersecting multiset families"
+    },
+    "zh": {
+      "contribution": "解答须根据标签数、成员总重数和交集重数阈值给出具体值或求值规则。形式命题检验该值可以达到，并且是所有可行族对的乘积上界。",
+      "credit": "Hongkui Wang 与 Xinmin Hou 在二〇二四年十一月的预印本提出本问。Trureturing 档案记录了两个标签时的精确结果，以及转移普通集合乘积定理得到的较大底集情形。",
+      "motivation": "当两个多重集族之间的每对成员都达到给定的交集总重数时，最大基数乘积刻画两族能够同时达到的规模。",
+      "statement": "对每组满足条件的参数 $(n,k,t)$，求 $[n]$ 上所有交叉 $t$ 相交的 $k$ 元多重集族对 $(\\mathcal F,\\mathcal G)$ 的基数乘积 $|\\mathcal F|\\,|\\mathcal G|$ 的精确最大值。给出用这些参数表示的具体值或求值规则，并证明有可行族对达到该值，且任意可行族对的基数乘积都不超过该值。",
+      "title": "交叉相交多重集族的最大基数乘积"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012334-68DF-MaximumProductOfCrossIntersectingMultisetFamilies",
+  "review_scope": {
+    "boundary_cases": "The one label case and the threshold equal to the member size are included. The two families may coincide, and an empty side has product zero.",
+    "correspondence": {
+      "conclusion": "An answer supplies the parameterized value or a rule to evaluate it. The Lean obligations check an attaining feasible pair and the upper bound for every feasible pair at each admissible triple.",
+      "correspondence": "Relabel the paper’s ground set in order using the finite type. Multiset cardinality and intersection implement total and minimum counts, while finite set cardinalities count the members in the product.",
+      "definitions": "Section One, page three defines the multiplicity of a label, total multiset cardinality, intersection by the smaller multiplicity and cross intersection for every pair of members across the families.",
+      "hypotheses": "The ground size is positive, and the positive threshold does not exceed the common member size. Each family is a finite set of multisets over the same ground.",
+      "reviewer": "site-review-2r1Ank0zQifybHZMSfuyU5vAZ8dWkNHEguGLMhKhPLI",
+      "scope": "This covers the separately worded first question for all admissible parameters. The companion question about a specific upper bound and the two label specialization have distinct scopes.",
+      "source_statement": "Section Five, page ten, first question of Problem Five dot Four in the first version of Wang and Hou’s preprint asks for the exact product maximum."
+    },
+    "dependencies": "The source definitions are on page three and the product question is on page ten in the fixed preprint. The Lean target uses only Mathlib and the local feasibility predicate.",
+    "domains": "The three parameters and the product are natural numbers, and the families are finite sets of multisets over the common finite label type. Label names have no effect on the constraints or the product.",
+    "nonvacuity": "At each admissible triple a label exists. A multiset formed by repeating it to the required cardinality gives a feasible pair of identical singleton families with positive product.",
+    "preparer": "site-publication-5a04a7478c5491aef700f6241719b1a2d2a5d7af",
+    "reviewer": "site-review-2r1Ank0zQifybHZMSfuyU5vAZ8dWkNHEguGLMhKhPLI",
+    "source_sha256": "be8f45a14c5397641b0ffb83631adefeaf4415ed8c94f3b8702124d879bbb9a8",
+    "target_digest": "9d2b5751a908538f48865637ac596b0e920585789a74bef6c85491fd523a74b1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hongkui Wang",
+      "Xinmin Hou"
+    ],
+    "locator": "Section Five, page ten, first question of Problem Five dot Four.",
+    "path": "README.md",
+    "prior_credit": "Hongkui Wang and Xinmin Hou posed the exact maximum question. Trureturing records the sharp result on two labels and derives the maximum for sufficiently many labels by transferring ordinary-set product theorems of Matsumoto and Tokushige, Tanaka and Tokushige, and Zhang and Wu.",
+    "revision": "5a04a7478c5491aef700f6241719b1a2d2a5d7af",
+    "sha256": "be8f45a14c5397641b0ffb83631adefeaf4415ed8c94f3b8702124d879bbb9a8"
+  },
+  "source_digest": "be8f45a14c5397641b0ffb83631adefeaf4415ed8c94f3b8702124d879bbb9a8",
+  "sources": {
+    "README.md": {
+      "sha256": "be8f45a14c5397641b0ffb83631adefeaf4415ed8c94f3b8702124d879bbb9a8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ maximumProduct : ℕ → ℕ → ℕ → ℕ,\n    ∀ n k t : ℕ, 1 ≤ n → 1 ≤ t → t ≤ k →\n      let feasible (A B : Finset (Multiset (Fin n))) : Prop :=\n        (∀ M ∈ A, M.card = k) ∧\n        (∀ M ∈ B, M.card = k) ∧\n        (∀ M ∈ A, ∀ N ∈ B, t ≤ (M ∩ N).card)\n      (∃ A B : Finset (Multiset (Fin n)),\n        feasible A B ∧ A.card * B.card = maximumProduct n k t) ∧\n      (∀ A B : Finset (Multiset (Fin n)),\n        feasible A B → A.card * B.card ≤ maximumProduct n k t)\n",
+    "state": "preparing",
+    "target_digest": "9d2b5751a908538f48865637ac596b0e920585789a74bef6c85491fd523a74b1"
+  },
+  "target_id": "proposition"
+}
